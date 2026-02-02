@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/ico" href="./images/favicon.ico" />
+    <script type="module" src="./javascripts/scripts.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Get to know Ovago</title>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <scroll-slider></scroll-slider>
+    <script>
+      let targetY = 0
+      let currentY = 0
+      const ease = 0.05
+      let running = false
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(value, max))
+      }
+
+      window.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault()
+
+          targetY += e.deltaY
+          targetY = clamp(
+            targetY,
+            0,
+            document.body.scrollHeight - window.innerHeight
+          )
+
+          if (!running) {
+            running = true
+            requestAnimationFrame(animate)
+          }
+        },
+        { passive: false }
+      )
+
+      function animate() {
+        currentY += (targetY - currentY) * ease
+        window.scrollTo(0, currentY)
+
+        if (Math.abs(targetY - currentY) > 0.5) {
+          requestAnimationFrame(animate)
+        } else {
+          running = false
+        }
+      }
+    </script>
+  </body>
+</html>
